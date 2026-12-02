@@ -1,0 +1,28 @@
+# Agent skills are installed locally per machine
+.claude/skills/
+.agents/skills/
+.gemini/skills/
+.claude/settings.local.json
+graphify-out/
+
+# Generated deliverables and intermediates
+out/
+renders/
+*.tmp
+
+# Node (HTML slides / HyperFrames)
+node_modules/
+
+# Python (ffmpeg-skill scripts)
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets
+.env
+.env.*
+
+# OS / Office
+.DS_Store
+Thumbs.db
+~$*
