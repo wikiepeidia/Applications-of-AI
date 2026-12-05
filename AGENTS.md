@@ -20,4 +20,9 @@ Skills are installed locally, not committed: `.claude/skills/` (Claude) and `.ag
 Use the matching skill instead of improvising when the task is slides or video.
 
 ## Git
-Commit instructions, sources and outline only; never skills, secrets or large renders (`.gitignore` covers them).
+- Commit instructions, sources and outline only; never skills, secrets or large renders (`.gitignore` covers them).
+- Every commit message must end with a blank line followed by `Co-authored-by:` trailers (GitHub syntax), with `chuchoagaran` first and the AI co-author trailer(s) after:
+  ```text
+  Co-authored-by: chuchoagaran <halinhp2008@gmail.com>
+  ```
+  Followed by the AI's `Co-authored-by: <Name> <email>` trailer.
