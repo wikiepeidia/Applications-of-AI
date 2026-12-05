@@ -1,0 +1,43 @@
+/* The deck's look (from the Canva deck): palette, faces, type scale. Shared by every scene. */
+@font-face { font-family: "Newsreader"; src: url("fonts/Newsreader.ttf") format("truetype"); font-weight: 200 800; font-style: normal; }
+@font-face { font-family: "Newsreader"; src: url("fonts/Newsreader-Italic.ttf") format("truetype"); font-weight: 200 800; font-style: italic; }
+@font-face { font-family: "Be Vietnam Pro"; src: url("fonts/BeVietnamPro-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Be Vietnam Pro"; src: url("fonts/BeVietnamPro-Medium.ttf") format("truetype"); font-weight: 500; }
+@font-face { font-family: "Be Vietnam Pro"; src: url("fonts/BeVietnamPro-SemiBold.ttf") format("truetype"); font-weight: 600; }
+@font-face { font-family: "Be Vietnam Pro"; src: url("fonts/BeVietnamPro-Bold.ttf") format("truetype"); font-weight: 700; }
+
+:root {
+  --ink: #0f1b2d;
+  --paper: #f4f1ea;
+  --paper-2: #e8e2d4;
+  --rule: #d3cbb9;
+  --rule-dark: #2e405a;
+  --accent: #e8692f;
+  --accent-text: #b8461a;
+  --accent-soft: #f08a4b;
+  --body: #3d4a5c;
+  --body-light: #b9c4d0;
+  --muted: #5e6878;
+  --muted-light: #8e9bad;
+}
+
+.deck { font-family: "Be Vietnam Pro", sans-serif; color: var(--body); }
+.deck p, .deck h1, .deck h2 { margin: 0; }
+.serif { font-family: "Newsreader", serif; font-variation-settings: "opsz" 36; }
+.abs { position: absolute; }
+.full { position: absolute; inset: 0; }
+
+.eyebrow { font-size: 28px; font-weight: 600; letter-spacing: 3px; line-height: 1.4; color: var(--accent-text); text-transform: uppercase; }
+.on-dark .eyebrow { color: var(--accent-soft); }
+.title { font-family: "Newsreader", serif; font-variation-settings: "opsz" 36; font-size: 72px; font-weight: 400; line-height: 1.1; letter-spacing: -0.5px; color: var(--ink); }
+.display { font-family: "Newsreader", serif; font-variation-settings: "opsz" 36; font-size: 112px; font-weight: 400; line-height: 1.12; letter-spacing: -1px; color: var(--paper); }
+.lead { font-family: "Newsreader", serif; font-variation-settings: "opsz" 36; font-size: 40px; line-height: 1.3; color: var(--ink); }
+.on-dark .lead { color: var(--body-light); }
+.big { font-family: "Newsreader", serif; font-variation-settings: "opsz" 36; font-size: 40px; line-height: 1.2; }
+.text { font-size: 28px; line-height: 1.45; }
+.label { font-size: 28px; font-weight: 600; letter-spacing: 2px; line-height: 1.4; color: var(--accent-text); }
+
+.folio { position: absolute; left: 128px; top: 978px; font-size: 24px; line-height: 1.4; color: var(--muted); }
+.pnum { position: absolute; left: 1664px; top: 978px; width: 128px; text-align: right; font-size: 24px; line-height: 1.4; color: var(--muted); }
+.on-dark .folio, .on-dark .pnum { color: var(--muted-light); }
+.word { display: inline-block; white-space: pre; }

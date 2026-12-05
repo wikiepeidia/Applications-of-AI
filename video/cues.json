@@ -1,0 +1,146 @@
+{
+  "lead": 1.2,
+  "tail": 1.6,
+  "lastTail": 4.5,
+  "overlap": 0.8,
+  "early": 0.2,
+  "slides": {
+    "1": {
+      "id": "s01",
+      "cues": {
+        "group": "chúng em là nhóm",
+        "title": "chủ đề AI",
+        "sub": "từ phòng thí nghiệm"
+      }
+    },
+    "2": {
+      "id": "s02",
+      "cues": {
+        "title": "giới thiệu các",
+        "m1": "phạm hà linh",
+        "m2": "lê gia long",
+        "m3": "trần khánh ly",
+        "m4": "lê hoàng mai",
+        "m5": "nguyễn xuân mai"
+      }
+    },
+    "3": {
+      "id": "s03",
+      "cues": {
+        "left": "hình ở ô bên trái",
+        "turing": "phép thử turing",
+        "old": "nhưng trong rất",
+        "old1": "làm thí nghiệm bằng tay",
+        "old2": "tính toán theo",
+        "now": "ngày nay",
+        "new1": "dữ liệu lớn",
+        "new2": "mô phỏng số",
+        "new3": "và học máy",
+        "bottom": "nhờ vậy"
+      }
+    },
+    "4": {
+      "id": "s04",
+      "cues": {
+        "lead": "ở lĩnh vực này",
+        "c1": "một là",
+        "c2": "hai là",
+        "c3": "ba là"
+      }
+    },
+    "5": {
+      "id": "s05",
+      "cues": {
+        "r1": "dự đoán hình dạng",
+        "r2": "mô phỏng cách",
+        "r3": "giải trình tự",
+        "r4": "và phân tích ảnh",
+        "r5": "thiết kế những vật liệu",
+        "ex": "ví dụ nổi tiếng",
+        "back": "hình dạng của một protein",
+        "nobel": "năm 2024"
+      }
+    },
+    "6": {
+      "id": "s06",
+      "cues": {
+        "old": "thay vì tổng hợp",
+        "st1": "máy tính sàng lọc",
+        "st2": "hợp chất tiềm năng",
+        "st3": "chỉ những ứng viên",
+        "st4": "tổng hợp và thử nghiệm",
+        "lead": "nhờ cách này"
+      }
+    },
+    "7": {
+      "id": "s07",
+      "cues": {
+        "in1": "máy gia tốc",
+        "out1": "và ai giúp lọc",
+        "in2": "trong thiên văn",
+        "out2": "để phát hiện ngoại",
+        "in3": "còn với trái đất",
+        "out3": "để dự báo"
+      }
+    },
+    "8": {
+      "id": "s08",
+      "cues": {
+        "lead": "ở đây ai giữ",
+        "c1": "vai trò thứ nhất",
+        "c2": "vai trò thứ hai"
+      }
+    },
+    "9": {
+      "id": "s09",
+      "cues": {
+        "s1": "bước một",
+        "s2": "bước hai",
+        "s3": "bước ba",
+        "s4": "đến bước bốn",
+        "goal": "mục tiêu là",
+        "g1": "tối ưu khí",
+        "g2": "giảm khối lượng",
+        "g3": "và kiểm thử độ"
+      }
+    },
+    "10": {
+      "id": "s10",
+      "cues": {
+        "k1": "robot công nghiệp",
+        "k2": "camera kết hợp",
+        "k3": "bảo trì dự đoán",
+        "k4": "và ai giúp tối ưu"
+      }
+    },
+    "11": {
+      "id": "s11",
+      "cues": {
+        "left": "trong công nghệ thông tin",
+        "l1": "phát triển mô hình",
+        "l2": "tự động kiểm thử",
+        "l3": "quản lý lưu lượng",
+        "l4": "phát hiện các cuộc",
+        "l5": "và vận hành trung",
+        "right": "với xây dựng",
+        "chipAI": "ai kết hợp bim",
+        "chipBIM": "bim tức là",
+        "chip3": "với bản sao số",
+        "chip4": "và cảm biến giao",
+        "r1": "thành phố được quy",
+        "r2": "giao thông được điều",
+        "r3": "tòa nhà dùng",
+        "r4": "và kết cấu công"
+      }
+    },
+    "12": {
+      "id": "s12",
+      "cues": {
+        "idea": "ai đã trở thành",
+        "end": "phần trình bày",
+        "thanks": "cảm ơn thầy cô",
+        "q": "mong nhận được câu hỏi"
+      }
+    }
+  }
+}

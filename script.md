@@ -10,7 +10,7 @@ Em xin chào thầy cô và các bạn. Chúng em là nhóm 32. Hôm nay nhóm e
 
 ## Slide 2 — Thành viên nhóm (~25 giây)
 
-Trước khi vào bài, em xin giới thiệu các thành viên trong nhóm. Bạn Phạm Hà Linh làm slide và dựng video. Bạn Lê Gia Long lên kịch bản. Bạn Trần Khánh Ly tìm thông tin và hình ảnh. Em là Lê Hoàng Mai, phụ trách lồng tiếng và hỗ trợ tìm thông tin. Bạn Nguyễn Xuân Mai đánh giá hồ sơ làm việc nhóm.
+Trước khi vào bài, em xin giới thiệu các thành viên trong nhóm. Bạn Phạm Hà Linh làm slide và dựng video. Bạn Lê Gia Long lên kịch bản. Bạn Trần Khánh Ly tìm thông tin và hình ảnh. Bạn Lê Hoàng Mai, phụ trách lồng tiếng và hỗ trợ tìm thông tin. Bạn Nguyễn Xuân Mai đánh giá hồ sơ làm việc nhóm.
 
 ## Slide 3 — Từ thí nghiệm thủ công đến dữ liệu và mô phỏng (~45 giây)
 

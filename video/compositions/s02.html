@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; }
+    #s02-ground { background: var(--ink); }
+    #s02-hex { left: 1200px; top: 160px; }
+    #s02-eyebrow { left: 128px; top: 124px; width: 1100px; }
+    #s02-title { left: 128px; top: 186px; width: 1030px; }
+    #s02-team { left: 128px; top: 352px; width: 1000px; }
+    .s02-row { position: relative; display: flex; align-items: baseline; height: 108px; padding-top: 22px; box-sizing: border-box; }
+    .s02-rule { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--rule-dark); }
+    .s02-name { width: 470px; flex-shrink: 0; font-family: "Newsreader", serif; font-variation-settings: "opsz" 36; font-size: 48px; line-height: 1.2; color: var(--paper); }
+    .s02-role { font-size: 28px; line-height: 1.4; color: var(--body-light); }
+    .s02-row.me .s02-role { color: var(--accent-soft); }
+  </style>
+  <div id="root" class="deck on-dark" data-composition-id="s02" data-width="1920" data-height="1080">
+    <div id="s02-ground" class="full"></div>
+    <svg id="s02-hex" class="abs" width="592" height="760" viewBox="0 0 592 760" role="img" aria-label="Mạng phân tử hình lục giác">
+      <ellipse cx="300" cy="380" rx="290" ry="110" transform="rotate(-28 300 380)" fill="none" stroke="#2E405A" stroke-width="2" stroke-dasharray="6 10" />
+      <g fill="none" stroke="#3A4E6B" stroke-width="2">
+        <polygon points="180,150 240.6,185 240.6,255 180,290 119.4,255 119.4,185" />
+        <polygon points="301.2,150 361.8,185 361.8,255 301.2,290 240.6,255 240.6,185" />
+        <polygon points="240.6,255 301.2,290 301.2,360 240.6,395 180,360 180,290" />
+        <polygon points="301.2,360 361.8,395 361.8,465 301.2,500 240.6,465 240.6,395" />
+        <polygon points="422.4,360 483,395 483,465 422.4,500 361.8,465 361.8,395" />
+        <polygon points="361.8,465 422.4,500 422.4,570 361.8,605 301.2,570 301.2,500" />
+        <line x1="483" y1="395" x2="548" y2="357" />
+        <line x1="119.4" y1="185" x2="60" y2="150" />
+      </g>
+      <polygon id="s02-core" points="361.8,255 422.4,290 422.4,360 361.8,395 301.2,360 301.2,290" fill="none" stroke="#F08A4B" stroke-width="3" />
+      <circle cx="548" cy="357" r="10" fill="none" stroke="#F08A4B" stroke-width="3" />
+      <circle cx="60" cy="150" r="6" fill="#B9C4D0" />
+      <circle cx="119.4" cy="255" r="6" fill="#B9C4D0" />
+      <circle cx="361.8" cy="605" r="6" fill="#B9C4D0" />
+      <circle cx="180" cy="150" r="8" fill="#F08A4B" />
+      <circle cx="361.8" cy="255" r="8" fill="#F08A4B" />
+      <circle cx="483" cy="465" r="8" fill="#F08A4B" />
+    </svg>
+    <p id="s02-eyebrow" class="eyebrow abs">Ứng dụng AI và công nghệ số-VNU1001 QUHK2-Nhóm 32</p>
+    <h1 id="s02-title" class="display abs">Thành viên nhóm</h1>
+    <div id="s02-team" class="abs">
+      <div class="s02-row"><i class="s02-rule"></i><p class="s02-name">Phạm Hà Linh</p><p class="s02-role">Làm slide và dựng video</p></div>
+      <div class="s02-row"><i class="s02-rule"></i><p class="s02-name">Lê Gia Long</p><p class="s02-role">Lên kịch bản</p></div>
+      <div class="s02-row"><i class="s02-rule"></i><p class="s02-name">Trần Khánh Ly</p><p class="s02-role">Tìm thông tin và hình ảnh</p></div>
+      <div class="s02-row me"><i class="s02-rule"></i><p class="s02-name">Lê Hoàng Mai</p><p class="s02-role">Lồng tiếng, hỗ trợ tìm thông tin</p></div>
+      <div class="s02-row"><i class="s02-rule"></i><p class="s02-name">Nguyễn Xuân Mai</p><p class="s02-role">Đánh giá hồ sơ làm việc nhóm</p></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      /* CUES */ const CUE = {"title":2.921,"m1":6.327,"m2":10.521,"m3":13.728,"m4":17.713,"m5":22.944}; const DUR = 28.267; const VO_END = 26.662; const T0 = 19.5; /* /CUES */
+      const D = window.Deck;
+      const root = document.querySelector('[data-composition-id="s02"]');
+      const rows = [...root.querySelectorAll(".s02-row")];
+      const tl = gsap.timeline({ paused: true });
+
+      // same ground, eyebrow and molecule as the cover: only the words change
+      D.enter(tl, "#s02-ground", "swap");
+      D.words(tl, root.querySelector("#s02-title"), Math.max(0.9, CUE.title), { gap: 0.1, dur: 0.4 });
+
+      // each member arrives as the voice names them; the one being named is lit
+      const at = [CUE.m1, CUE.m2, CUE.m3, CUE.m4, CUE.m5];
+      rows.forEach((row, k) => {
+        D.grow(tl, row.querySelector(".s02-rule"), at[k] - 0.1, { dur: 0.7 });
+        D.blurIn(tl, row.querySelector(".s02-name"), at[k], { dur: 0.45 });
+        D.rise(tl, row.querySelector(".s02-role"), at[k] + 0.3, { y: 14, dur: 0.7 });
+        if (k > 0) D.focus(tl, rows.slice(0, k + 1), k, at[k]);
+      });
+      D.unfocus(tl, rows, Math.min(at[4] + 3.2, VO_END));
+      D.camera(tl, root, T0, DUR);
+      window.__timelines["s02"] = tl;
+    })();
+  </script>
+</template>
