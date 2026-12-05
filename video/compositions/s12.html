@@ -1,0 +1,78 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; }
+    #s12-ground { background: var(--ink); }
+    #s12-from { left: 128px; top: 330px; width: 1500px; color: var(--body-light); }
+    #s12-idea { left: 128px; top: 400px; width: 1560px; color: var(--paper); }
+    #s12-idea em { font-style: normal; color: var(--accent-soft); }
+    #s12-hex { left: 1200px; top: 160px; }
+    #s12-eyebrow { left: 128px; top: 290px; }
+    #s12-title { left: 128px; top: 352px; width: 1060px; }
+    #s12-q { left: 128px; top: 632px; color: var(--accent-soft); }
+    #s12-black { background: #000; opacity: 0; }
+  </style>
+  <div id="root" class="deck on-dark" data-composition-id="s12" data-width="1920" data-height="1080">
+    <div id="s12-ground" class="full"></div>
+
+    <!-- the one idea, as the voice says it -->
+    <p id="s12-from" class="lead abs">Từ dự đoán cấu trúc protein đến điều phối giao thông trong thành phố,</p>
+    <p id="s12-idea" class="title abs" style="color: #F4F1EA">AI đã trở thành <em>công cụ làm việc hằng ngày</em><br />của nhà khoa học và kỹ sư.</p>
+
+    <svg id="s12-hex" class="abs" width="592" height="760" viewBox="0 0 592 760" role="img" aria-label="Mạng phân tử hình lục giác">
+      <ellipse class="orbit" cx="300" cy="380" rx="290" ry="110" transform="rotate(-28 300 380)" fill="none" stroke="#2E405A" stroke-width="2" stroke-dasharray="6 10" />
+      <g class="cells" fill="none" stroke="#3A4E6B" stroke-width="2">
+        <polygon pathLength="100" points="180,150 240.6,185 240.6,255 180,290 119.4,255 119.4,185" />
+        <polygon pathLength="100" points="301.2,150 361.8,185 361.8,255 301.2,290 240.6,255 240.6,185" />
+        <polygon pathLength="100" points="240.6,255 301.2,290 301.2,360 240.6,395 180,360 180,290" />
+        <polygon pathLength="100" points="301.2,360 361.8,395 361.8,465 301.2,500 240.6,465 240.6,395" />
+        <polygon pathLength="100" points="422.4,360 483,395 483,465 422.4,500 361.8,465 361.8,395" />
+        <polygon pathLength="100" points="361.8,465 422.4,500 422.4,570 361.8,605 301.2,570 301.2,500" />
+        <line pathLength="100" x1="483" y1="395" x2="548" y2="357" />
+        <line pathLength="100" x1="119.4" y1="185" x2="60" y2="150" />
+      </g>
+      <polygon class="core" pathLength="100" points="361.8,255 422.4,290 422.4,360 361.8,395 301.2,360 301.2,290" fill="none" stroke="#F08A4B" stroke-width="3" />
+      <g class="dots">
+        <circle cx="548" cy="357" r="10" fill="none" stroke="#F08A4B" stroke-width="3" />
+        <circle cx="60" cy="150" r="6" fill="#B9C4D0" />
+        <circle cx="119.4" cy="255" r="6" fill="#B9C4D0" />
+        <circle cx="361.8" cy="605" r="6" fill="#B9C4D0" />
+        <circle cx="180" cy="150" r="8" fill="#F08A4B" />
+        <circle cx="361.8" cy="255" r="8" fill="#F08A4B" />
+        <circle cx="483" cy="465" r="8" fill="#F08A4B" />
+      </g>
+    </svg>
+    <p id="s12-eyebrow" class="eyebrow abs">Kết thúc</p>
+    <h1 id="s12-title" class="display abs">Cảm ơn thầy cô<br />và các bạn</h1>
+    <p id="s12-q" class="lead abs">Câu hỏi và thảo luận</p>
+    <div id="s12-black" class="full"></div>
+  </div>
+  <script>
+    (() => {
+      /* CUES */ const CUE = {"idea":4.951,"end":10.614,"thanks":15.485,"q":18.612}; const DUR = 26.233; const VO_END = 21.724; const T0 = 380.8; /* /CUES */
+      const D = window.Deck;
+      const root = document.querySelector('[data-composition-id="s12"]');
+      const tl = gsap.timeline({ paused: true });
+
+      D.enter(tl, "#s12-ground", "cover");
+      // the takeaway, phrase by phrase
+      D.words(tl, root.querySelector("#s12-from"), 1.0, { gap: 0.06 });
+      const shown = D.words(tl, root.querySelector("#s12-idea"), CUE.idea, { gap: 0.09, dur: 0.4 });
+      const close = Math.min(Math.max(CUE.end, shown + 5.8), CUE.thanks - 1.6);
+      tl.to(["#s12-from", "#s12-idea"], { opacity: 0, filter: "blur(8px)", duration: 0.35, ease: "power2.in", stagger: 0.05 }, close - 0.1);
+
+      // the closing card: the molecule from the cover draws itself again
+      D.blurIn(tl, "#s12-eyebrow", close + 0.35);
+      D.draw(tl, root.querySelectorAll("#s12-hex .cells > *"), close + 0.3, { dur: 1.4, stagger: 0.12 });
+      D.fade(tl, "#s12-hex .orbit", close + 0.6, { dur: 1.6 });
+      D.draw(tl, "#s12-hex .core", close + 1.2, { dur: 1.0 });
+      tl.fromTo(root.querySelectorAll("#s12-hex .dots > *"), { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.5, ease: "back.out(1.6)", stagger: 0.09 }, close + 1.6);
+      D.words(tl, root.querySelector("#s12-title"), CUE.thanks, { gap: 0.1, dur: 0.45 });
+      D.blurIn(tl, "#s12-q", CUE.q, { dur: 0.6 });
+
+      // hold, then to black
+      tl.to("#s12-black", { opacity: 1, duration: 1.4, ease: "power1.in" }, DUR - 1.5);
+      D.camera(tl, root, T0, DUR);
+      window.__timelines["s12"] = tl;
+    })();
+  </script>
+</template>

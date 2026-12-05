@@ -1,0 +1,86 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; }
+    #s03-ground { background: var(--paper); }
+    #s03-eyebrow { left: 128px; top: 124px; }
+    #s03-title { left: 128px; top: 178px; width: 1713px; }
+    #s03-old { left: 128px; top: 312px; width: 764px; height: 507px; background: var(--paper-2); }
+    #s03-turing-panel { left: 588px; top: 312px; width: 304px; height: 507px; background: #fff; }
+    #s03-turing { left: 588px; top: 414px; width: 304px; height: 304px; object-fit: contain; }
+    #s03-old-label { left: 176px; top: 477px; }
+    #s03-old1 { left: 176px; top: 536px; color: var(--body); }
+    #s03-old2 { left: 176px; top: 604px; color: var(--body); }
+    #s03-arrow { left: 932px; top: 552px; }
+    #s03-new { left: 1028px; top: 312px; width: 764px; height: 507px; background: var(--ink); }
+    #s03-photo { left: 1392px; top: 312px; width: 400px; height: 507px; overflow: hidden; }
+    #s03-photo img { position: absolute; height: 507px; width: auto; left: -122px; top: 0; transform-origin: 32% 52%; }
+    #s03-new-label { left: 1076px; top: 443px; color: var(--accent-soft); }
+    #s03-new1 { left: 1076px; top: 502px; color: var(--paper); }
+    #s03-new2 { left: 1076px; top: 570px; color: var(--paper); }
+    #s03-new3 { left: 1076px; top: 638px; color: var(--paper); }
+    #s03-bottom { left: 128px; top: 866px; width: 1442px; }
+    #s03-world { background: var(--ink); opacity: 0; }
+  </style>
+  <div id="root" class="deck" data-composition-id="s03" data-width="1920" data-height="1080">
+    <div id="s03-ground" class="full"></div>
+    <p id="s03-eyebrow" class="eyebrow abs">Mở đầu</p>
+    <h2 id="s03-title" class="title abs">Từ thí nghiệm thủ công đến dữ liệu và mô phỏng</h2>
+
+    <div id="s03-old" class="abs"></div>
+    <div id="s03-turing-panel" class="abs"></div>
+    <img id="s03-turing" class="abs" src="assets/img/turing.jpg" alt="Sơ đồ phép thử Turing: người hỏi, máy tính và một người khác cùng trả lời" />
+    <p id="s03-old-label" class="label abs">TRƯỚC ĐÂY</p>
+    <p id="s03-old1" class="big abs">Thí nghiệm thủ công</p>
+    <p id="s03-old2" class="big abs">Tính toán tuyến tính</p>
+
+    <svg id="s03-arrow" class="abs" width="56" height="28" viewBox="0 0 56 28" aria-hidden="true"><path d="M0 10.5h38V2l18 12-18 12v-8.5H0z" fill="#B8461A" /></svg>
+
+    <div id="s03-new" class="abs"></div>
+    <div id="s03-photo" class="abs"><img src="assets/img/ai-data.jpg" alt="Bàn tay chạm vào giao diện dữ liệu với gương mặt AI phát sáng" /></div>
+    <p id="s03-new-label" class="label abs">NGÀY NAY</p>
+    <p id="s03-new1" class="big abs">Dữ liệu lớn</p>
+    <p id="s03-new2" class="big abs">Mô phỏng số</p>
+    <p id="s03-new3" class="big abs">Học máy</p>
+
+    <p id="s03-bottom" class="lead abs">Chu kỳ nghiên cứu ngắn lại, độ chính xác tăng lên.</p>
+    <p class="folio" data-layout-ignore>AI trong Khoa học Tự nhiên và Kỹ thuật</p>
+    <p class="pnum" data-layout-ignore>3</p>
+    <div id="s03-world" class="full"></div>
+  </div>
+  <script>
+    (() => {
+      /* CUES */ const CUE = {"left":5.989,"turing":7.45,"old":16.623,"old1":19.71,"old2":21.069,"now":27.08,"new1":30.596,"new2":31.405,"new3":33.042,"bottom":38.364}; const DUR = 45.533; const VO_END = 43.942; const T0 = 46.967; /* /CUES */
+      const D = window.Deck;
+      const root = document.querySelector('[data-composition-id="s03"]');
+      const tl = gsap.timeline({ paused: true });
+
+      D.enter(tl, "#s03-ground", "up");
+      D.rise(tl, ["#s03-eyebrow", "#s03-title"], 0.55, { stagger: 0.1 });
+      D.fade(tl, root.querySelectorAll(".folio, .pnum"), 0.9, { dur: 0.6 });
+
+      // before: the card opens, the Turing test sits in it
+      tl.fromTo("#s03-old", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "expo.out" }, CUE.left);
+      tl.fromTo("#s03-turing-panel", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: "expo.out" }, CUE.left + 0.25);
+      tl.fromTo("#s03-turing", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.9, ease: "expo.out" }, CUE.turing);
+      D.rise(tl, "#s03-old-label", CUE.old);
+      D.rise(tl, "#s03-old1", CUE.old1);
+      D.rise(tl, "#s03-old2", CUE.old2);
+
+      // now: the arrow carries us across, the dark card opens with the photo
+      D.grow(tl, "#s03-arrow", CUE.now - 0.1, { dur: 0.5 });
+      tl.fromTo("#s03-new", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "expo.out" }, CUE.now + 0.2);
+      D.photo(tl, "#s03-photo", "#s03-photo img", CUE.now + 0.45, DUR);
+      D.rise(tl, "#s03-new-label", CUE.now + 0.6);
+      D.rise(tl, "#s03-new1", CUE.new1);
+      D.rise(tl, "#s03-new2", CUE.new2);
+      D.rise(tl, "#s03-new3", CUE.new3);
+      D.words(tl, root.querySelector("#s03-bottom"), CUE.bottom, { gap: 0.07 });
+
+      // the dark card becomes the next slide's world
+      tl.to(["#s03-new-label", "#s03-new1", "#s03-new2", "#s03-new3", "#s03-photo"], { opacity: 0, duration: 0.25, ease: "power2.in" }, DUR - 1.0);
+      D.becomeWorld(tl, "#s03-world", [1028, 312, 764, 507], DUR);
+      D.camera(tl, root, T0, DUR);
+      window.__timelines["s03"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; }
+    #s04-ground { background: var(--ink); }
+    #s04-eyebrow { left: 128px; top: 124px; }
+    #s04-title { left: 128px; top: 178px; width: 1713px; }
+    #s04-lead { left: 128px; top: 336px; width: 1339px; }
+    .s04-col { position: absolute; top: 410px; width: 530px; height: 520px; }
+    .s04-photo { position: absolute; left: 0; top: 0; width: 530px; height: 330px; overflow: hidden; }
+    .s04-photo img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+    .s04-rule { position: absolute; left: 0; top: 334px; width: 530px; height: 2px; background: var(--rule-dark); }
+    .s04-num { position: absolute; left: 0; top: 360px; color: var(--accent-soft); }
+    .s04-text { position: absolute; left: 0; top: 412px; width: 530px; color: var(--paper); }
+  </style>
+  <div id="root" class="deck on-dark" data-composition-id="s04" data-width="1920" data-height="1080">
+    <div id="s04-ground" class="full"></div>
+    <p id="s04-eyebrow" class="eyebrow abs">Phần 1</p>
+    <h1 id="s04-title" class="display abs">Khoa học Tự nhiên</h1>
+    <p id="s04-lead" class="lead abs">Ở đây, AI và công nghệ số mạnh nhất ở ba việc.</p>
+
+    <div class="s04-col" style="left: 128px">
+      <div class="s04-photo"><img src="assets/img/chip.jpg" alt="Vi mạch AI nối với đám mây và cơ sở dữ liệu" /></div>
+      <i class="s04-rule"></i><p class="s04-num label">01</p><p class="s04-text big">Xử lý dữ liệu cảm biến khổng lồ</p>
+    </div>
+    <div class="s04-col" style="left: 698px">
+      <div class="s04-photo"><img src="assets/img/pattern.jpg" alt="Robot phân tích các biểu đồ dữ liệu trên màn hình" /></div>
+      <i class="s04-rule"></i><p class="s04-num label">02</p><p class="s04-text big">Nhận diện mẫu phức tạp</p>
+    </div>
+    <div class="s04-col" style="left: 1268px">
+      <div class="s04-photo"><img src="assets/img/predict.jpg" alt="Robot quan sát quả địa cầu và các dự báo trên màn hình" /></div>
+      <i class="s04-rule"></i><p class="s04-num label">03</p><p class="s04-text big">Dự đoán cấu trúc, hiện tượng khó quan sát trực tiếp</p>
+    </div>
+
+    <p class="folio" data-layout-ignore>AI trong Khoa học Tự nhiên và Kỹ thuật</p>
+    <p class="pnum" data-layout-ignore>4</p>
+  </div>
+  <script>
+    (() => {
+      /* CUES */ const CUE = {"lead":4.625,"c1":9.788,"c2":15.453,"c3":20.011}; const DUR = 26.867; const VO_END = 25.28; const T0 = 91.7; /* /CUES */
+      const D = window.Deck;
+      const root = document.querySelector('[data-composition-id="s04"]');
+      const cols = [...root.querySelectorAll(".s04-col")];
+      const tl = gsap.timeline({ paused: true });
+
+      D.enter(tl, "#s04-ground", "cover");
+      D.blurIn(tl, "#s04-eyebrow", 0.85);
+      D.words(tl, root.querySelector("#s04-title"), 1.0, { gap: 0.11, dur: 0.45 });
+      D.fade(tl, root.querySelectorAll(".folio, .pnum"), 1.2, { dur: 0.6 });
+      D.words(tl, root.querySelector("#s04-lead"), CUE.lead, { gap: 0.06 });
+
+      const at = [CUE.c1, CUE.c2, CUE.c3];
+      cols.forEach((col, k) => {
+        D.photo(tl, col.querySelector(".s04-photo"), col.querySelector("img"), at[k], DUR);
+        D.grow(tl, col.querySelector(".s04-rule"), at[k] + 0.2);
+        D.rise(tl, col.querySelector(".s04-num"), at[k] + 0.3, { y: 16 });
+        D.rise(tl, col.querySelector(".s04-text"), at[k] + 0.4);
+        if (k > 0) D.focus(tl, cols.slice(0, k + 1), k, at[k]);
+      });
+      D.unfocus(tl, cols, Math.min(at[2] + 4, VO_END - 0.4));
+      D.camera(tl, root, T0, DUR);
+      window.__timelines["s04"] = tl;
+    })();
+  </script>
+</template>

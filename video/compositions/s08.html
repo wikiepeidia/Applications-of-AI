@@ -1,0 +1,64 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; }
+    #s08-ground { background: var(--ink); }
+    #s08-eyebrow { left: 128px; top: 124px; }
+    #s08-title { left: 128px; top: 178px; width: 1713px; }
+    #s08-lead { left: 128px; top: 336px; width: 1339px; }
+    .s08-col { position: absolute; top: 402px; width: 816px; height: 530px; }
+    .s08-photo { position: absolute; left: 0; top: 0; width: 616px; height: 335px; overflow: hidden; }
+    .s08-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .s08-rule { position: absolute; left: 0; top: 334px; width: 810px; height: 2px; background: var(--rule-dark); }
+    .s08-num { position: absolute; left: 0; top: 359px; color: var(--accent-soft); }
+    .s08-name { position: absolute; left: 0; top: 413px; color: var(--paper); }
+    .s08-desc { position: absolute; left: 0; top: 475px; width: 816px; color: var(--body-light); }
+  </style>
+  <div id="root" class="deck on-dark" data-composition-id="s08" data-width="1920" data-height="1080">
+    <div id="s08-ground" class="full"></div>
+    <p id="s08-eyebrow" class="eyebrow abs">Phần 2</p>
+    <h1 id="s08-title" class="display abs">Kỹ thuật và Công nghệ</h1>
+    <p id="s08-lead" class="lead abs">Ở đây, AI giữ hai vai trò cùng lúc.</p>
+
+    <div class="s08-col" style="left: 128px">
+      <div class="s08-photo"><img src="assets/img/design.jpg" alt="Sơ đồ các công dụng của AI trong thiết kế" /></div>
+      <i class="s08-rule"></i><p class="s08-num label">01</p><p class="s08-name big">Công cụ thiết kế</p>
+      <p class="s08-desc text">Thiết kế, mô phỏng và kiểm thử trước khi chế tạo</p>
+    </div>
+    <div class="s08-col" style="left: 983px">
+      <div class="s08-photo"><img src="assets/img/control.jpg" alt="Bộ não AI kết nối với các hệ thống điều khiển" /></div>
+      <i class="s08-rule"></i><p class="s08-num label">02</p><p class="s08-name big">Lớp điều khiển thông minh</p>
+      <p class="s08-desc text">Hệ thống tự vận hành và thích ứng theo thời gian thực</p>
+    </div>
+
+    <p class="folio" data-layout-ignore>AI trong Khoa học Tự nhiên và Kỹ thuật</p>
+    <p class="pnum" data-layout-ignore>8</p>
+  </div>
+  <script>
+    (() => {
+      /* CUES */ const CUE = {"lead":4.993,"c1":9.089,"c2":17.681}; const DUR = 26.533; const VO_END = 24.93; const T0 = 238.934; /* /CUES */
+      const D = window.Deck;
+      const root = document.querySelector('[data-composition-id="s08"]');
+      const cols = [...root.querySelectorAll(".s08-col")];
+      const tl = gsap.timeline({ paused: true });
+
+      D.enter(tl, "#s08-ground", "up");
+      D.blurIn(tl, "#s08-eyebrow", 0.6);
+      D.words(tl, root.querySelector("#s08-title"), 0.75, { gap: 0.11, dur: 0.45 });
+      D.fade(tl, root.querySelectorAll(".folio, .pnum"), 1.0, { dur: 0.6 });
+      D.words(tl, root.querySelector("#s08-lead"), CUE.lead, { gap: 0.06 });
+
+      const at = [CUE.c1, CUE.c2];
+      cols.forEach((col, k) => {
+        D.photo(tl, col.querySelector(".s08-photo"), col.querySelector("img"), at[k], DUR, { push: 1.05 });
+        D.grow(tl, col.querySelector(".s08-rule"), at[k] + 0.2);
+        D.rise(tl, col.querySelector(".s08-num"), at[k] + 0.3, { y: 16 });
+        D.rise(tl, col.querySelector(".s08-name"), at[k] + 0.4);
+        D.rise(tl, col.querySelector(".s08-desc"), at[k] + 1.2, { y: 16 });
+      });
+      D.focus(tl, cols, 1, at[1]);
+      D.unfocus(tl, cols, VO_END - 0.4);
+      D.camera(tl, root, T0, DUR);
+      window.__timelines["s08"] = tl;
+    })();
+  </script>
+</template>

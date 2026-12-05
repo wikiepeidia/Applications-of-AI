@@ -1,0 +1,99 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; }
+    #s11-ground { background: var(--paper); }
+    #s11-eyebrow { left: 128px; top: 124px; }
+    #s11-title { left: 128px; top: 178px; width: 1713px; }
+    #s11-left { left: 128px; top: 304px; width: 808px; height: 615px; background: var(--paper-2); }
+    #s11-right { left: 984px; top: 304px; width: 808px; height: 615px; background: var(--ink); }
+    .s11-head { position: absolute; top: 46px; left: 48px; }
+    #s11-left .s11-head { color: var(--ink); }
+    #s11-right .s11-head { color: var(--paper); }
+    .s11-list { position: absolute; left: 57px; margin: 0; padding: 0; list-style: none; }
+    .s11-list li { position: relative; padding-left: 22px; font-size: 28px; line-height: 52px; height: 52px; }
+    .s11-list li::before { content: ""; position: absolute; left: 0; top: 24px; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    #s11-left .s11-list { top: 113px; color: var(--body); }
+    #s11-right .s11-list { top: 315px; color: var(--paper); }
+    #s11-with { position: absolute; left: 48px; top: 116px; color: var(--accent-soft); }
+    .s11-chip { position: absolute; height: 53px; border-radius: 27px; background: var(--rule-dark); color: var(--paper); font-size: 28px; line-height: 53px; text-align: center; }
+    .s11-chip.ai { background: var(--accent); color: var(--ink); font-weight: 600; }
+    #s11-world { background: var(--ink); opacity: 0; }
+  </style>
+  <div id="root" class="deck" data-composition-id="s11" data-width="1920" data-height="1080">
+    <div id="s11-ground" class="full"></div>
+    <p id="s11-eyebrow" class="eyebrow abs">Kỹ thuật và công nghệ · 03</p>
+    <h2 id="s11-title" class="title abs">Công nghệ Thông tin và Đô thị thông minh</h2>
+
+    <div id="s11-left" class="abs">
+      <p class="s11-head big">CNTT và Viễn thông</p>
+      <ul class="s11-list">
+        <li>Phát triển mô hình học sâu</li>
+        <li>Tự động kiểm thử và tối ưu mã nguồn</li>
+        <li>Quản lý lưu lượng mạng 5G/6G</li>
+        <li>Phát hiện bất thường an ninh mạng</li>
+        <li>Vận hành trung tâm dữ liệu tiết kiệm năng lượng</li>
+      </ul>
+    </div>
+    <div id="s11-right" class="abs">
+      <p class="s11-head big">Xây dựng và Đô thị</p>
+      <p id="s11-with" class="label">KẾT HỢP</p>
+      <p class="s11-chip ai" style="left: 48px; top: 178px; width: 76px">AI</p>
+      <p class="s11-chip" style="left: 136px; top: 178px; width: 98px">BIM</p>
+      <p class="s11-chip" style="left: 246px; top: 178px; width: 274px">Bản sao số đô thị</p>
+      <p class="s11-chip" style="left: 48px; top: 243px; width: 322px">Cảm biến giao thông</p>
+      <ul class="s11-list">
+        <li>Tối ưu quy hoạch</li>
+        <li>Điều phối giao thông</li>
+        <li>Quản lý năng lượng tòa nhà</li>
+        <li>Giám sát kết cấu công trình</li>
+      </ul>
+    </div>
+
+    <p class="folio" data-layout-ignore>AI trong Khoa học Tự nhiên và Kỹ thuật</p>
+    <p id="s11-pnum" class="pnum" data-layout-ignore>11</p>
+    <div id="s11-world" class="full"></div>
+  </div>
+  <script>
+    (() => {
+      /* CUES */ const CUE = {"left":6.387,"l1":10.801,"l2":12.395,"l3":14.875,"l4":17.511,"l5":19.751,"right":23.273,"chipAI":25.135,"chipBIM":25.921,"chip3":28.564,"chip4":30.397,"r1":33.808,"r2":35.76,"r3":37.267,"r4":39.157}; const DUR = 44.1; const VO_END = 42.498; const T0 = 337.5; /* /CUES */
+      const D = window.Deck;
+      const root = document.querySelector('[data-composition-id="s11"]');
+      const left = [...root.querySelectorAll("#s11-left li")];
+      const right = [...root.querySelectorAll("#s11-right li")];
+      const chips = [...root.querySelectorAll(".s11-chip")];
+      const tl = gsap.timeline({ paused: true });
+
+      D.enter(tl, "#s11-ground", "swap");
+      D.rise(tl, ["#s11-eyebrow", "#s11-title"], 0.72, { stagger: 0.1 });
+      tl.fromTo("#s11-pnum", { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 0.78);
+
+      // information technology: five jobs, one per phrase
+      tl.fromTo("#s11-left", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "expo.out" }, CUE.left);
+      D.rise(tl, "#s11-left .s11-head", CUE.left + 0.25);
+      [CUE.l1, CUE.l2, CUE.l3, CUE.l4, CUE.l5].forEach((t, k) => {
+        D.rise(tl, left[k], t, { y: 16 });
+        if (k > 0) D.focus(tl, left.slice(0, k + 1), k, t, { dim: 0.45 });
+      });
+      D.unfocus(tl, left, CUE.right - 0.1);
+
+      // the city: what AI is combined with, then what it changes
+      tl.fromTo("#s11-right", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "expo.out" }, CUE.right);
+      D.rise(tl, "#s11-right .s11-head", CUE.right + 0.25);
+      D.rise(tl, "#s11-with", CUE.chipAI - 0.2, { y: 12 });
+      [CUE.chipAI, CUE.chipBIM, CUE.chip3, CUE.chip4].forEach((t, k) => {
+        tl.fromTo(chips[k], { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.8)" }, t + (k === 0 ? 0 : 0.1));
+      });
+      [CUE.r1, CUE.r2, CUE.r3, CUE.r4].forEach((t, k) => {
+        D.rise(tl, right[k], t, { y: 16 });
+        if (k > 0) D.focus(tl, right.slice(0, k + 1), k, t, { dim: 0.45 });
+      });
+      D.unfocus(tl, right, Math.min(CUE.r4 + 2.5, VO_END));
+
+      // the dark city panel becomes the closing slide
+      tl.to(root.querySelectorAll("#s11-right > *"), { opacity: 0, duration: 0.25, ease: "power2.in" }, DUR - 1.0);
+      D.becomeWorld(tl, "#s11-world", [984, 304, 808, 615], DUR);
+      D.camera(tl, root, T0, DUR);
+      window.__timelines["s11"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,86 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; }
+    #s06-ground { background: var(--accent); }
+    #s06-eyebrow { left: 128px; top: 124px; color: var(--ink); }
+    #s06-title { left: 128px; top: 178px; width: 1713px; }
+    .s06-stage { position: absolute; width: 344px; background: var(--ink); }
+    .s06-stage .big { position: absolute; left: 32px; color: var(--paper); }
+    .s06-stage .text { position: absolute; left: 32px; width: 288px; color: var(--body-light); }
+    #s06-st4 { background: var(--paper); }
+    #s06-st4 .big { color: var(--ink); }
+    #s06-st4 .text { color: var(--body); }
+    #s06-ghost { left: 1448px; top: 362px; width: 344px; height: 240px; border: 3px dashed var(--ink); box-sizing: border-box; }
+    .s06-arrow { position: absolute; top: 468px; }
+    .s06-dots { position: absolute; top: 684px; display: grid; gap: 8px; }
+    .s06-dots i { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
+    #s06-d4 i { width: 14px; height: 14px; background: var(--paper); }
+    #s06-lead { left: 128px; top: 775px; width: 1360px; }
+    #s06-world { background: var(--paper); opacity: 0; }
+  </style>
+  <div id="root" class="deck" data-composition-id="s06" data-width="1920" data-height="1080">
+    <div id="s06-ground" class="full"></div>
+    <p id="s06-eyebrow" class="eyebrow abs">Khoa học tự nhiên · 02</p>
+    <h2 id="s06-title" class="title abs">Hóa học và Khoa học Vật liệu</h2>
+
+    <div id="s06-ghost" class="abs"></div>
+    <div id="s06-st1" class="s06-stage" style="left: 128px; top: 312px; height: 340px"><p class="big" style="top: 124px">Hàng triệu</p><p class="text" style="top: 178px">hợp chất tiềm năng</p></div>
+    <div id="s06-st2" class="s06-stage" style="left: 568px; top: 337px; height: 290px"><p class="big" style="top: 99px">Sàng lọc</p><p class="text" style="top: 153px">trên máy tính</p></div>
+    <div id="s06-st3" class="s06-stage" style="left: 1008px; top: 362px; height: 240px"><p class="big" style="top: 54px">Chọn lọc</p><p class="text" style="top: 108px">ứng viên triển vọng nhất</p></div>
+    <div id="s06-st4" class="s06-stage" style="left: 1448px; top: 362px; height: 240px"><p class="big" style="top: 74px">Tổng hợp</p><p class="text" style="top: 128px">thử nghiệm thật</p></div>
+    <svg class="s06-arrow" style="left: 492px" width="56" height="28" viewBox="0 0 56 28" aria-hidden="true"><path d="M0 10.5h38V2l18 12-18 12v-8.5H0z" fill="#0F1B2D" /></svg>
+    <svg class="s06-arrow" style="left: 932px" width="56" height="28" viewBox="0 0 56 28" aria-hidden="true"><path d="M0 10.5h38V2l18 12-18 12v-8.5H0z" fill="#0F1B2D" /></svg>
+    <svg class="s06-arrow" style="left: 1372px" width="56" height="28" viewBox="0 0 56 28" aria-hidden="true"><path d="M0 10.5h38V2l18 12-18 12v-8.5H0z" fill="#0F1B2D" /></svg>
+
+    <!-- how many candidates are left at each stage -->
+    <div id="s06-d1" class="s06-dots" style="left: 128px; grid-template-columns: repeat(18, 10px)"></div>
+    <div id="s06-d2" class="s06-dots" style="left: 568px; grid-template-columns: repeat(9, 10px)"></div>
+    <div id="s06-d3" class="s06-dots" style="left: 1008px; grid-template-columns: repeat(3, 10px)"></div>
+    <div id="s06-d4" class="s06-dots" style="left: 1448px; grid-template-columns: 14px"></div>
+
+    <p id="s06-lead" class="lead abs">Kết quả là vật liệu pin, chất xúc tác và hợp kim nhẹ có độ bền cao,<br />với chi phí thử nghiệm thấp hơn.</p>
+    <p class="folio" data-layout-ignore style="color: #0F1B2D">AI trong Khoa học Tự nhiên và Kỹ thuật</p>
+    <p class="pnum" data-layout-ignore style="color: #0F1B2D">6</p>
+    <div id="s06-world" class="full"></div>
+  </div>
+  <script>
+    (() => {
+      /* CUES */ const CUE = {"old":7.073,"st1":11.151,"st2":12.526,"st3":15.115,"st4":17.712,"lead":20.55}; const DUR = 31.467; const VO_END = 29.85; const T0 = 168.867; /* /CUES */
+      const D = window.Deck;
+      const root = document.querySelector('[data-composition-id="s06"]');
+      const tl = gsap.timeline({ paused: true });
+      const counts = { "#s06-d1": 72, "#s06-d2": 27, "#s06-d3": 6, "#s06-d4": 1 };
+      for (const [sel, n] of Object.entries(counts)) root.querySelector(sel).innerHTML = "<i></i>".repeat(n);
+      const arrows = [...root.querySelectorAll(".s06-arrow")];
+
+      D.enter(tl, "#s06-ground", "iris", { x: 300, y: 482 });
+      D.rise(tl, ["#s06-eyebrow", "#s06-title"], 0.55, { stagger: 0.1 });
+      D.fade(tl, root.querySelectorAll(".folio, .pnum"), 0.9, { dur: 0.6 });
+
+      // the old way: straight to synthesis, one compound at a time
+      tl.fromTo("#s06-ghost", { opacity: 0, scale: 0.96 }, { opacity: 0.55, scale: 1, duration: 0.8, ease: "expo.out" }, CUE.old);
+
+      const stage = (sel, dots, t) => {
+        D.rise(tl, sel, t, { y: 36, blur: 0 });
+        D.blurIn(tl, root.querySelector(sel).querySelectorAll("p"), t + 0.25, { stagger: 0.12 });
+        tl.fromTo(root.querySelector(dots).querySelectorAll("i"), { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)", stagger: { each: 0.012, from: "start" } }, t + 0.4);
+      };
+      stage("#s06-st1", "#s06-d1", CUE.st1);
+      D.grow(tl, arrows[0], CUE.st2 - 0.25, { dur: 0.45 });
+      stage("#s06-st2", "#s06-d2", CUE.st2);
+      D.grow(tl, arrows[1], CUE.st3 - 0.25, { dur: 0.45 });
+      stage("#s06-st3", "#s06-d3", CUE.st3);
+      D.grow(tl, arrows[2], CUE.st4 - 0.25, { dur: 0.45 });
+      tl.to("#s06-ghost", { opacity: 0, duration: 0.3 }, CUE.st4);
+      stage("#s06-st4", "#s06-d4", CUE.st4);
+
+      D.words(tl, root.querySelector("#s06-lead"), CUE.lead, { gap: 0.055 });
+
+      // the paper stage, the real test, becomes the next slide
+      tl.to(root.querySelectorAll("#s06-st4 p"), { opacity: 0, duration: 0.2 }, DUR - 0.95);
+      D.becomeWorld(tl, "#s06-world", [1448, 362, 344, 240], DUR);
+      D.camera(tl, root, T0, DUR);
+      window.__timelines["s06"] = tl;
+    })();
+  </script>
+</template>

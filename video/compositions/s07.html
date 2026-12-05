@@ -1,0 +1,105 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; }
+    #s07-ground { background: var(--paper); }
+    #s07-eyebrow { left: 128px; top: 124px; }
+    #s07-title { left: 128px; top: 178px; width: 1713px; }
+    .s07-col { position: absolute; top: 302px; width: 533px; height: 620px; }
+    .s07-head { position: absolute; left: 0; top: 2px; color: var(--ink); }
+    .s07-in { position: absolute; left: 0; top: 70px; width: 533px; height: 190px; background: var(--paper-2); }
+    .s07-out { position: absolute; left: 0; top: 261px; width: 533px; height: 356px; background: var(--ink); }
+    .s07-in .label, .s07-out .label { position: absolute; left: 32px; top: 28px; }
+    .s07-out .label { color: var(--accent-soft); }
+    .s07-in .text, .s07-out .text { position: absolute; left: 32px; top: 73px; width: 469px; font-size: 28px; }
+    .s07-in .text { color: var(--ink); }
+    .s07-out .text { color: var(--paper); }
+    .s07-chart { position: absolute; left: 32px; }
+  </style>
+  <div id="root" class="deck" data-composition-id="s07" data-width="1920" data-height="1080">
+    <div id="s07-ground" class="full"></div>
+    <p id="s07-eyebrow" class="eyebrow abs">Khoa học tự nhiên · 03</p>
+    <h2 id="s07-title" class="title abs">Vật lý, Thiên văn và Khoa học Trái đất</h2>
+
+    <div class="s07-col" style="left: 128px">
+      <p class="s07-head big">Vật lý</p>
+      <div class="s07-in"><p class="label">ĐẦU VÀO</p><p class="text">Dữ liệu từ máy gia tốc hạt</p></div>
+      <div class="s07-out"><p class="label">AI GIÚP</p><p class="text">Lọc nhiễu để tìm tín hiệu thật; mô phỏng động lực học chất lỏng</p>
+        <svg class="s07-chart" style="top: 196px" width="469" height="120" viewBox="0 0 469 120" role="img" aria-label="Tín hiệu nhiễu được lọc thành tín hiệu sạch">
+          <path class="noisy" pathLength="100" fill="none" stroke="#5E6878" stroke-width="2" />
+          <path class="clean" pathLength="100" fill="none" stroke="#F08A4B" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+    <div class="s07-col" style="left: 693px">
+      <p class="s07-head big">Thiên văn học</p>
+      <div class="s07-in"><p class="label">ĐẦU VÀO</p><p class="text">Tín hiệu thu từ kính thiên văn</p></div>
+      <div class="s07-out"><p class="label">AI GIÚP</p><p class="text">Phát hiện ngoại hành tinh, sóng hấp dẫn và cấu trúc vũ trụ mới</p>
+        <svg class="s07-chart" style="top: 196px" width="469" height="120" viewBox="0 0 469 120" role="img" aria-label="Độ sáng của một ngôi sao giảm khi hành tinh đi qua">
+          <path class="curve" pathLength="100" fill="none" stroke="#B9C4D0" stroke-width="3" stroke-linejoin="round" />
+          <circle class="planet" cx="234" cy="22" r="9" fill="#F08A4B" />
+        </svg>
+      </div>
+    </div>
+    <div class="s07-col" style="left: 1258px">
+      <p class="s07-head big">Trái đất và Môi trường</p>
+      <div class="s07-in"><p class="label">ĐẦU VÀO</p><p class="text">Ảnh viễn thám, mạng cảm biến IoT, mô hình khí hậu số</p></div>
+      <div class="s07-out"><p class="label">AI GIÚP</p><p class="text">Dự báo thời tiết cực đoan, theo dõi biến đổi khí hậu, quản lý tài nguyên nước, đánh giá rủi ro thiên tai</p>
+        <svg class="s07-chart" style="top: 268px" width="469" height="64" viewBox="0 0 469 64" role="img" aria-label="Chuỗi số liệu đo được và phần dự báo nối tiếp">
+          <path class="past" pathLength="100" fill="none" stroke="#B9C4D0" stroke-width="3" stroke-linejoin="round" />
+          <path class="future" fill="none" stroke="#F08A4B" stroke-width="3" stroke-dasharray="7 7" />
+        </svg>
+      </div>
+    </div>
+
+    <p class="folio" data-layout-ignore>AI trong Khoa học Tự nhiên và Kỹ thuật</p>
+    <p class="pnum" data-layout-ignore>7</p>
+  </div>
+  <script>
+    (() => {
+      /* CUES */ const CUE = {"in1":2.337,"out1":5.262,"in2":13.726,"out2":16.955,"in3":22.774,"out3":30.902}; const DUR = 40.2; const VO_END = 38.61; const T0 = 199.534; /* /CUES */
+      const D = window.Deck;
+      const root = document.querySelector('[data-composition-id="s07"]');
+      const cols = [...root.querySelectorAll(".s07-col")];
+      const tl = gsap.timeline({ paused: true });
+
+      // the three little charts, built from fixed formulas (no randomness)
+      const pts = (f, n = 94, w = 469) => Array.from({ length: n + 1 }, (_, i) => `${i ? "L" : "M"}${((w * i) / n).toFixed(1)} ${f(i / n).toFixed(1)}`).join(" ");
+      const wave = (x) => 60 + 34 * Math.sin(x * Math.PI * 6);
+      root.querySelector(".noisy").setAttribute("d", pts((x) => wave(x) + 18 * Math.sin(x * 97) + 11 * Math.sin(x * 211 + 1.3) + 7 * Math.sin(x * 389 + 2.1)));
+      root.querySelector(".clean").setAttribute("d", pts(wave));
+      root.querySelector(".curve").setAttribute("d", pts((x) => 46 + 2.5 * Math.sin(x * 61) + (Math.abs(x - 0.5) < 0.08 ? 40 * Math.min(1, (0.08 - Math.abs(x - 0.5)) / 0.025) : 0)));
+      root.querySelector(".past").setAttribute("d", pts((x) => 52 - 30 * x - 6 * Math.sin(x * 23), 60, 300));
+      root.querySelector(".future").setAttribute("d", "M300 26 L469 8");
+
+      D.enter(tl, "#s07-ground", "cover");
+      D.rise(tl, ["#s07-eyebrow", "#s07-title"], 0.85, { stagger: 0.1 });
+      D.fade(tl, root.querySelectorAll(".folio, .pnum"), 1.1, { dur: 0.6 });
+
+      const ins = [CUE.in1, CUE.in2, CUE.in3], outs = [CUE.out1, CUE.out2, CUE.out3];
+      cols.forEach((col, k) => {
+        const t = k === 0 ? Math.min(ins[0], 1.6) : ins[k];
+        D.rise(tl, col.querySelector(".s07-head"), t);
+        tl.fromTo(col.querySelector(".s07-in"), { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: "expo.out" }, t + 0.2);
+        D.rise(tl, col.querySelectorAll(".s07-in p"), t + 0.35, { y: 14 });
+        tl.fromTo(col.querySelector(".s07-out"), { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "expo.out" }, outs[k]);
+        D.rise(tl, col.querySelectorAll(".s07-out p"), outs[k] + 0.2, { y: 14 });
+        if (k > 0) D.focus(tl, cols.slice(0, k + 1), k, ins[k]);
+      });
+      D.unfocus(tl, cols, VO_END - 0.6);
+
+      // physics: noise first, then the signal it was hiding
+      D.draw(tl, root.querySelector(".noisy"), CUE.out1 + 0.6, { dur: 1.4, ease: "none" });
+      tl.to(root.querySelector(".noisy"), { opacity: 0.35, duration: 0.6 }, CUE.out1 + 2.2);
+      D.draw(tl, root.querySelector(".clean"), CUE.out1 + 2.2, { dur: 1.4 });
+      // astronomy: a star's light dips as a planet crosses it
+      D.draw(tl, root.querySelector(".curve"), CUE.out2 + 0.6, { dur: 2.4, ease: "none" });
+      tl.fromTo(root.querySelector(".planet"), { x: -220, opacity: 0 }, { x: 0, opacity: 1, duration: 1.2, ease: "none" }, CUE.out2 + 0.6);
+      tl.to(root.querySelector(".planet"), { x: 220, opacity: 0, duration: 1.2, ease: "none" }, CUE.out2 + 1.8);
+      // earth: what was measured, then the forecast
+      D.draw(tl, root.querySelector(".past"), CUE.out3 + 0.6, { dur: 1.4, ease: "none" });
+      tl.fromTo(root.querySelector(".future"), { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" }, { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power2.out" }, CUE.out3 + 2.0);
+      D.camera(tl, root, T0, DUR);
+      window.__timelines["s07"] = tl;
+    })();
+  </script>
+</template>

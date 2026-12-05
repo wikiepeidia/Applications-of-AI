@@ -1,0 +1,105 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; }
+    #s05-ground { background: var(--paper); }
+    #s05-eyebrow { left: 128px; top: 124px; }
+    #s05-title { left: 128px; top: 178px; width: 1200px; }
+    #s05-helix { left: 1392px; top: 128px; }
+    #s05-rows { left: 126px; top: 305px; width: 1122px; }
+    .s05-row { position: relative; height: 90px; }
+    .s05-rule { position: absolute; left: 0; top: 0; width: 1122px; height: 2px; background: var(--rule); }
+    .s05-row:last-child .s05-rule.end { top: 90px; }
+    .s05-key { position: absolute; left: 2px; top: 27px; }
+    .s05-val { position: absolute; left: 254px; top: 22px; width: 870px; color: var(--ink); }
+    #s05-ex-label { left: 128px; top: 799px; }
+    #s05-ex { left: 380px; top: 795px; width: 900px; color: var(--body); }
+    #s05-nobel { position: relative; display: inline-block; }
+    #s05-nobel-mark { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--accent); }
+  </style>
+  <div id="root" class="deck" data-composition-id="s05" data-width="1920" data-height="1080">
+    <div id="s05-ground" class="full"></div>
+    <p id="s05-eyebrow" class="eyebrow abs">Khoa học tự nhiên · 01</p>
+    <h2 id="s05-title" class="title abs">Sinh học và Y sinh</h2>
+
+    <svg id="s05-helix" class="abs" width="400" height="792" viewBox="0 0 400 792" role="img" aria-label="Chuỗi xoắn kép DNA đang xoay">
+      <g id="s05-rungs" stroke="#C9C1AE" stroke-width="4" stroke-linecap="round"></g>
+      <path id="s05-back" fill="none" stroke="#0F1B2D" stroke-width="6" stroke-linecap="round" />
+      <path id="s05-front" fill="none" stroke="#E8692F" stroke-width="6" stroke-linecap="round" />
+    </svg>
+
+    <div id="s05-rows" class="abs">
+      <div class="s05-row"><i class="s05-rule"></i><p class="s05-key label">PROTEIN</p><p class="s05-val big">Dự đoán cấu trúc 3D của protein</p></div>
+      <div class="s05-row"><i class="s05-rule"></i><p class="s05-key label">THUỐC</p><p class="s05-val big">Mô phỏng tương tác của phân tử thuốc</p></div>
+      <div class="s05-row"><i class="s05-rule"></i><p class="s05-key label">BỘ GEN</p><p class="s05-val big">Giải trình tự bộ gen</p></div>
+      <div class="s05-row"><i class="s05-rule"></i><p class="s05-key label">TẾ BÀO</p><p class="s05-val big">Phân tích ảnh tế bào để phát hiện bệnh sớm</p></div>
+      <div class="s05-row"><i class="s05-rule"></i><p class="s05-key label">VẬT LIỆU</p><p class="s05-val big">Thiết kế vật liệu sinh học mới</p><i class="s05-rule end"></i></div>
+    </div>
+
+    <p id="s05-ex-label" class="label abs">VÍ DỤ</p>
+    <p id="s05-ex" class="text abs">AlphaFold của Google DeepMind dự đoán cấu trúc protein bằng máy tính. Demis Hassabis và John Jumper, hai người đứng sau AlphaFold, nhận giải <span id="s05-nobel">Nobel Hóa học 2024<i id="s05-nobel-mark"></i></span>.</p>
+
+    <p class="folio" data-layout-ignore>AI trong Khoa học Tự nhiên và Kỹ thuật</p>
+    <p class="pnum" data-layout-ignore>5</p>
+  </div>
+  <script>
+    (() => {
+      /* CUES */ const CUE = {"r1":5.453,"r2":8.042,"r3":10.89,"r4":12.431,"r5":18.326,"ex":21.87,"back":26.836,"nobel":41.18}; const DUR = 51.9; const VO_END = 50.316; const T0 = 117.767; /* /CUES */
+      const D = window.Deck;
+      const root = document.querySelector('[data-composition-id="s05"]');
+      const rows = [...root.querySelectorAll(".s05-row")];
+      const tl = gsap.timeline({ paused: true });
+
+      // A double helix turning slowly: both strands and the rungs are a function of the phase.
+      const front = root.querySelector("#s05-front"), back = root.querySelector("#s05-back"), rungs = root.querySelector("#s05-rungs");
+      const TOP = 16, BOT = 776, CX = 200, AMP = 130, PERIOD = 380, RUNG = 38;
+      const lines = [];
+      for (let y = TOP + 18; y < BOT - 8; y += RUNG) {
+        const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        l.setAttribute("y1", y); l.setAttribute("y2", y); rungs.append(l); lines.push([l, y]);
+      }
+      const strand = (phi, sign) => {
+        let d = "";
+        for (let y = TOP; y <= BOT; y += 8) d += `${y === TOP ? "M" : "L"}${(CX + sign * AMP * Math.sin((2 * Math.PI * (y - TOP)) / PERIOD + phi)).toFixed(1)} ${y} `;
+        return d;
+      };
+      const helix = { phi: 0 };
+      const render = () => {
+        front.setAttribute("d", strand(helix.phi, 1));
+        back.setAttribute("d", strand(helix.phi, -1));
+        for (const [l, y] of lines) {
+          const s = Math.sin((2 * Math.PI * (y - TOP)) / PERIOD + helix.phi);
+          l.setAttribute("x1", (CX + AMP * s).toFixed(1));
+          l.setAttribute("x2", (CX - AMP * s).toFixed(1));
+          l.setAttribute("opacity", (0.35 + 0.65 * Math.abs(s)).toFixed(2));
+        }
+      };
+      render();
+      tl.to(helix, { phi: (2 * Math.PI * DUR) / 14, duration: DUR, ease: "none", onUpdate: render }, 0);
+
+      D.enter(tl, "#s05-ground", "left");
+      D.rise(tl, ["#s05-eyebrow", "#s05-title"], 0.55, { stagger: 0.1 });
+      tl.fromTo("#s05-helix", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "power2.inOut" }, 0.7);
+      D.fade(tl, root.querySelectorAll(".folio, .pnum"), 0.9, { dur: 0.6 });
+
+      // the five uses, each as it is named
+      const at = [CUE.r1, CUE.r2, CUE.r3, CUE.r4, CUE.r5];
+      rows.forEach((row, k) => {
+        D.grow(tl, row.querySelectorAll(".s05-rule"), at[k] - 0.1, { dur: 0.8 });
+        D.rise(tl, row.querySelector(".s05-key"), at[k], { y: 14 });
+        D.rise(tl, row.querySelector(".s05-val"), at[k] + 0.08);
+        if (k > 0) D.focus(tl, rows.slice(0, k + 1), k, at[k]);
+      });
+      D.unfocus(tl, rows, CUE.ex - 0.2);
+
+      // AlphaFold: the example, then back to the protein row, then the prize
+      D.rise(tl, "#s05-ex-label", CUE.ex, { y: 14 });
+      D.blurIn(tl, "#s05-ex", CUE.ex + 0.15, { dur: 0.6 });
+      D.focus(tl, rows, 0, CUE.back);
+      D.unfocus(tl, rows, CUE.nobel - 0.3);
+      tl.fromTo("#s05-nobel", { color: "#3D4A5C" }, { color: "#0F1B2D", duration: 0.4, ease: "power2.out" }, CUE.nobel + 0.3);
+      D.grow(tl, "#s05-nobel-mark", CUE.nobel + 0.3, { dur: 0.7 });
+      D.camera(tl, root, T0, DUR);
+      window.__timelines["s05"] = tl;
+    })();
+  </script>
+</template>

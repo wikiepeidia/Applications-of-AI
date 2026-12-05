@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #s01-ground { background: var(--ink); }
+    #s01-hex { left: 1200px; top: 160px; }
+    #s01-eyebrow { left: 128px; top: 124px; width: 1100px; }
+    #s01-eyebrow .hl { position: relative; display: inline-block; }
+    #s01-mark { position: absolute; left: 0; right: 3px; bottom: -6px; height: 3px; background: var(--accent-soft); }
+    #s01-title { left: 128px; top: 186px; width: 1060px; }
+    #s01-sub { left: 128px; top: 590px; width: 1030px; }
+  </style>
+  <div id="root" class="deck on-dark" data-composition-id="s01" data-width="1920" data-height="1080">
+    <div id="s01-ground" class="full"></div>
+    <svg id="s01-hex" class="abs" width="592" height="760" viewBox="0 0 592 760" role="img" aria-label="Mạng phân tử hình lục giác">
+      <ellipse class="orbit" cx="300" cy="380" rx="290" ry="110" transform="rotate(-28 300 380)" fill="none" stroke="#2E405A" stroke-width="2" stroke-dasharray="6 10" />
+      <g class="cells" fill="none" stroke="#3A4E6B" stroke-width="2">
+        <polygon pathLength="100" points="180,150 240.6,185 240.6,255 180,290 119.4,255 119.4,185" />
+        <polygon pathLength="100" points="301.2,150 361.8,185 361.8,255 301.2,290 240.6,255 240.6,185" />
+        <polygon pathLength="100" points="240.6,255 301.2,290 301.2,360 240.6,395 180,360 180,290" />
+        <polygon pathLength="100" points="301.2,360 361.8,395 361.8,465 301.2,500 240.6,465 240.6,395" />
+        <polygon pathLength="100" points="422.4,360 483,395 483,465 422.4,500 361.8,465 361.8,395" />
+        <polygon pathLength="100" points="361.8,465 422.4,500 422.4,570 361.8,605 301.2,570 301.2,500" />
+        <line pathLength="100" x1="483" y1="395" x2="548" y2="357" />
+        <line pathLength="100" x1="119.4" y1="185" x2="60" y2="150" />
+      </g>
+      <polygon class="core" pathLength="100" points="361.8,255 422.4,290 422.4,360 361.8,395 301.2,360 301.2,290" fill="none" stroke="#F08A4B" stroke-width="3" />
+      <g class="dots">
+        <circle cx="548" cy="357" r="10" fill="none" stroke="#F08A4B" stroke-width="3" />
+        <circle cx="60" cy="150" r="6" fill="#B9C4D0" />
+        <circle cx="119.4" cy="255" r="6" fill="#B9C4D0" />
+        <circle cx="361.8" cy="605" r="6" fill="#B9C4D0" />
+        <circle cx="180" cy="150" r="8" fill="#F08A4B" />
+        <circle cx="361.8" cy="255" r="8" fill="#F08A4B" />
+        <circle cx="483" cy="465" r="8" fill="#F08A4B" />
+      </g>
+    </svg>
+    <p id="s01-eyebrow" class="eyebrow abs">Ứng dụng AI và công nghệ số-VNU1001 QUHK2-<span class="hl">Nhóm 32<i id="s01-mark"></i></span></p>
+    <h1 id="s01-title" class="display abs">AI trong Khoa học<br />Tự nhiên và Kỹ thuật<br />– Công nghệ</h1>
+    <p id="s01-sub" class="lead abs">Từ phòng thí nghiệm đến dây chuyền sản xuất</p>
+  </div>
+  <script>
+    (() => {
+      /* CUES */ const CUE = {"group":4.692,"title":9.678,"sub":15.172}; const DUR = 20.3; const VO_END = 18.7; const T0 = 0; /* /CUES */
+      const D = window.Deck;
+      const root = document.querySelector('[data-composition-id="s01"]');
+      const q = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+
+      // out of black
+      D.fade(tl, "#s01-ground", 0, { dur: 0.9 });
+      // the molecule draws itself while the greeting plays
+      D.draw(tl, root.querySelectorAll("#s01-hex .cells > *"), 0.5, { dur: 1.4, stagger: 0.12 });
+      D.fade(tl, "#s01-hex .orbit", 1.0, { dur: 1.6 });
+      D.draw(tl, "#s01-hex .core", 1.6, { dur: 1.0 });
+      tl.fromTo(root.querySelectorAll("#s01-hex .dots > *"), { scale: 0, transformOrigin: "50% 50%" },
+        { scale: 1, duration: 0.5, ease: "back.out(1.6)", stagger: 0.09 }, 2.0);
+      D.blurIn(tl, "#s01-eyebrow", 0.7);
+      // "Chúng em là nhóm 32"
+      D.grow(tl, "#s01-mark", CUE.group + 0.25, { dur: 0.6 });
+      // the topic, word by word as it is named
+      D.words(tl, q("#s01-title"), CUE.title, { gap: 0.09, dur: 0.4 });
+      D.blurIn(tl, "#s01-sub", CUE.sub, { dur: 0.6 });
+
+      // blur swap into the members slide: eyebrow and molecule stay
+      D.leave(tl, ["#s01-title", "#s01-sub", "#s01-mark"], DUR);
+      D.camera(tl, root, T0, DUR);
+      window.__timelines["s01"] = tl;
+    })();
+  </script>
+</template>

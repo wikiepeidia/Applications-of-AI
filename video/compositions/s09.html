@@ -1,0 +1,86 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; }
+    #s09-ground { background: var(--paper); }
+    #s09-eyebrow { left: 128px; top: 124px; }
+    #s09-title { left: 128px; top: 178px; width: 1713px; }
+    .s09-step { position: absolute; top: 312px; width: 344px; height: 251px; background: var(--paper-2); }
+    .s09-step .label { position: absolute; left: 32px; top: 28px; }
+    .s09-step .big { position: absolute; left: 32px; top: 76px; width: 290px; color: var(--ink); }
+    .s09-step .en { position: absolute; left: 32px; font-family: "Newsreader", serif; font-style: italic; font-size: 28px; line-height: 1.4; color: var(--body); }
+    #s09-st4 { background: var(--ink); }
+    #s09-st4 .label { color: var(--accent-soft); }
+    #s09-st4 .big { color: var(--paper); }
+    #s09-st4 .en { color: var(--body-light); }
+    .s09-arrow { position: absolute; top: 424px; }
+    #s09-track { left: 128px; top: 590px; width: 1664px; height: 4px; background: var(--rule); }
+    #s09-progress { left: 128px; top: 590px; width: 1664px; height: 4px; background: var(--accent); transform-origin: left center; }
+    #s09-goal { left: 128px; top: 736px; }
+    .s09-g { position: absolute; top: 798px; width: 524px; }
+    .s09-g i { position: absolute; left: 0; top: 0; width: 524px; height: 2px; background: var(--rule); }
+    .s09-g p { position: absolute; left: 2px; top: 24px; width: 524px; color: var(--ink); }
+  </style>
+  <div id="root" class="deck" data-composition-id="s09" data-width="1920" data-height="1080">
+    <div id="s09-ground" class="full"></div>
+    <p id="s09-eyebrow" class="eyebrow abs">Kỹ thuật và công nghệ · 01</p>
+    <h2 id="s09-title" class="title abs">Cơ khí, Hàng không và Ô tô</h2>
+
+    <div id="s09-track" class="abs"></div>
+    <div id="s09-progress" class="abs"></div>
+    <div class="s09-step" style="left: 128px"><p class="label">BƯỚC 1</p><p class="big">Thiết kế tạo sinh</p><p class="en" style="top: 182px">generative design</p></div>
+    <div class="s09-step" style="left: 568px"><p class="label">BƯỚC 2</p><p class="big">Mô phỏng phần tử hữu hạn</p><p class="en" style="top: 182px">finite element analysis</p></div>
+    <div class="s09-step" style="left: 1008px"><p class="label">BƯỚC 3</p><p class="big">Bản sao số</p><p class="en" style="top: 134px">digital twin</p></div>
+    <div id="s09-st4" class="s09-step" style="left: 1448px"><p class="label">BƯỚC 4</p><p class="big">Nguyên mẫu thật</p><p class="en" style="top: 182px">prototype</p></div>
+    <svg class="s09-arrow" style="left: 492px" width="56" height="28" viewBox="0 0 56 28" aria-hidden="true"><path d="M0 10.5h38V2l18 12-18 12v-8.5H0z" fill="#B8461A" /></svg>
+    <svg class="s09-arrow" style="left: 932px" width="56" height="28" viewBox="0 0 56 28" aria-hidden="true"><path d="M0 10.5h38V2l18 12-18 12v-8.5H0z" fill="#B8461A" /></svg>
+    <svg class="s09-arrow" style="left: 1372px" width="56" height="28" viewBox="0 0 56 28" aria-hidden="true"><path d="M0 10.5h38V2l18 12-18 12v-8.5H0z" fill="#B8461A" /></svg>
+
+    <p id="s09-goal" class="label abs">MỤC TIÊU</p>
+    <div class="s09-g" style="left: 126px"><i></i><p class="big">Tối ưu khí động học</p></div>
+    <div class="s09-g" style="left: 697px"><i></i><p class="big">Giảm khối lượng kết cấu</p></div>
+    <div class="s09-g" style="left: 1268px"><i></i><p class="big">Kiểm thử độ bền<br />trước khi chế tạo</p></div>
+
+    <p class="folio" data-layout-ignore>AI trong Khoa học Tự nhiên và Kỹ thuật</p>
+    <p id="s09-pnum" class="pnum" data-layout-ignore>9</p>
+  </div>
+  <script>
+    (() => {
+      /* CUES */ const CUE = {"s1":7.72,"s2":14.846,"s3":21.016,"s4":28.17,"goal":31.546,"g1":32.198,"g2":33.695,"g3":34.977}; const DUR = 39.633; const VO_END = 38.038; const T0 = 264.667; /* /CUES */
+      const D = window.Deck;
+      const root = document.querySelector('[data-composition-id="s09"]');
+      const steps = [...root.querySelectorAll(".s09-step")];
+      const arrows = [...root.querySelectorAll(".s09-arrow")];
+      const goals = [...root.querySelectorAll(".s09-g")];
+      const tl = gsap.timeline({ paused: true });
+
+      D.enter(tl, "#s09-ground", "left");
+      D.rise(tl, ["#s09-eyebrow", "#s09-title"], 0.55, { stagger: 0.1 });
+      D.fade(tl, root.querySelectorAll(".folio, .pnum"), 0.9, { dur: 0.6 });
+      D.grow(tl, "#s09-track", 1.0, { dur: 1.2 });
+
+      // four steps in order; the orange line keeps the place
+      const at = [CUE.s1, CUE.s2, CUE.s3, CUE.s4];
+      const reach = [344, 784, 1224, 1664].map((x) => x / 1664);
+      tl.set("#s09-progress", { scaleX: 0 }, 0);
+      steps.forEach((st, k) => {
+        if (k > 0) D.grow(tl, arrows[k - 1], at[k] - 0.3, { dur: 0.45 });
+        D.rise(tl, st, at[k], { y: 30, blur: 0 });
+        D.blurIn(tl, st.querySelectorAll("p"), at[k] + 0.2, { stagger: 0.1 });
+        tl.to("#s09-progress", { scaleX: reach[k], duration: 0.9, ease: "power3.inOut" }, at[k]);
+        if (k > 0) D.focus(tl, steps.slice(0, k + 1), k, at[k], { dim: 0.55 });
+      });
+      D.unfocus(tl, steps, CUE.goal);
+
+      D.rise(tl, "#s09-goal", CUE.goal, { y: 14 });
+      [CUE.g1, CUE.g2, CUE.g3].forEach((t, k) => {
+        D.grow(tl, goals[k].querySelector("i"), t - 0.1);
+        D.rise(tl, goals[k].querySelector("p"), t);
+      });
+
+      // blur swap into the next slide: the ground and the footer stay
+      D.leave(tl, ["#s09-eyebrow", "#s09-title", "#s09-track", "#s09-progress", ...steps, ...arrows, "#s09-goal", ...goals, "#s09-pnum"], DUR);
+      D.camera(tl, root, T0, DUR);
+      window.__timelines["s09"] = tl;
+    })();
+  </script>
+</template>

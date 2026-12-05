@@ -1,0 +1,72 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: transparent; }
+    #s10-ground { background: var(--paper); }
+    #s10-eyebrow { left: 128px; top: 124px; }
+    #s10-title { left: 128px; top: 178px; width: 1713px; }
+    .s10-card { position: absolute; width: 816px; height: 291px; overflow: hidden; background: var(--ink); }
+    .s10-card img.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .s10-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15, 27, 45, 0.86) 0%, rgba(15, 27, 45, 0.7) 55%, rgba(15, 27, 45, 0.55) 100%); }
+    .s10-icon { position: absolute; left: 40px; top: 40px; width: 48px; height: 48px; }
+    .s10-name { position: absolute; left: 40px; top: 102px; color: var(--paper); }
+    .s10-desc { position: absolute; left: 40px; top: 163px; width: 740px; color: #d6e2e7; }
+  </style>
+  <div id="root" class="deck" data-composition-id="s10" data-width="1920" data-height="1080">
+    <div id="s10-ground" class="full"></div>
+    <p id="s10-eyebrow" class="eyebrow abs">Kỹ thuật và công nghệ · 02</p>
+    <h2 id="s10-title" class="title abs">Điện – Điện tử, Tự động hóa và Robotics</h2>
+
+    <div class="s10-card" style="left: 128px; top: 304px">
+      <img class="photo" src="assets/img/robot.jpg" alt="Cánh tay robot trên dây chuyền lắp ráp" /><div class="s10-shade"></div>
+      <img class="s10-icon" src="assets/img/icon-gear.png" alt="" />
+      <p class="s10-name big">Robot thích ứng</p><p class="s10-desc text">Điều khiển thích ứng cho robot công nghiệp<br />và robot tự hành</p>
+    </div>
+    <div class="s10-card" style="left: 976px; top: 304px">
+      <img class="photo" src="assets/img/vision.jpg" alt="Camera kiểm tra bảng mạch trên dây chuyền" /><div class="s10-shade"></div>
+      <img class="s10-icon" src="assets/img/icon-search.png" alt="" />
+      <p class="s10-name big">Thị giác máy tính</p><p class="s10-desc text">Kiểm tra lỗi linh kiện ngay trên dây chuyền sản xuất</p>
+    </div>
+    <div class="s10-card" style="left: 128px; top: 628px">
+      <img class="photo" src="assets/img/maintenance.jpg" alt="Kỹ sư theo dõi máy tính bảng bên dây chuyền ô tô" /><div class="s10-shade"></div>
+      <img class="s10-icon" src="assets/img/icon-monitor.png" alt="" />
+      <p class="s10-name big">Bảo trì dự đoán</p><p class="s10-desc text">Đọc dữ liệu rung động và nhiệt độ<br />để báo trước khi máy hỏng</p>
+    </div>
+    <div class="s10-card" style="left: 976px; top: 628px">
+      <img class="photo" src="assets/img/grid.jpg" alt="Lưới điện thông minh kết nối các thiết bị" /><div class="s10-shade"></div>
+      <img class="s10-icon" src="assets/img/icon-bolt.png" alt="" />
+      <p class="s10-name big">Lưới điện thông minh</p><p class="s10-desc text">Tối ưu cách vận hành và phân phối điện trong lưới</p>
+    </div>
+
+    <p class="folio" data-layout-ignore>AI trong Khoa học Tự nhiên và Kỹ thuật</p>
+    <p id="s10-pnum" class="pnum" data-layout-ignore>10</p>
+  </div>
+  <script>
+    (() => {
+      /* CUES */ const CUE = {"k1":7.945,"k2":15.402,"k3":20.967,"k4":28.979}; const DUR = 34.8; const VO_END = 33.2; const T0 = 303.5; /* /CUES */
+      const D = window.Deck;
+      const root = document.querySelector('[data-composition-id="s10"]');
+      const cards = [...root.querySelectorAll(".s10-card")];
+      const tl = gsap.timeline({ paused: true });
+
+      // same paper ground as the slide before: only the content swaps
+      D.enter(tl, "#s10-ground", "swap");
+      D.rise(tl, ["#s10-eyebrow", "#s10-title"], 0.72, { stagger: 0.1 });
+      tl.fromTo("#s10-pnum", { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 0.78);
+
+      const at = [CUE.k1, CUE.k2, CUE.k3, CUE.k4];
+      cards.forEach((card, k) => {
+        tl.fromTo(card, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.0, ease: "expo.out" }, at[k]);
+        tl.fromTo(card.querySelector(".photo"), { scale: 1.14 }, { scale: 1.0, duration: DUR - at[k], ease: "sine.out" }, at[k]);
+        tl.fromTo(card.querySelector(".s10-icon"), { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, at[k] + 0.35);
+        D.rise(tl, card.querySelector(".s10-name"), at[k] + 0.4);
+        D.rise(tl, card.querySelector(".s10-desc"), at[k] + 0.6, { y: 16 });
+        if (k > 0) D.focus(tl, cards.slice(0, k + 1), k, at[k], { dim: 0.5 });
+      });
+      D.unfocus(tl, cards, Math.min(at[3] + 3, VO_END - 0.3));
+
+      D.leave(tl, ["#s10-eyebrow", "#s10-title", ...cards, "#s10-pnum"], DUR);
+      D.camera(tl, root, T0, DUR);
+      window.__timelines["s10"] = tl;
+    })();
+  </script>
+</template>
