@@ -15,6 +15,7 @@ The narration text is [../script.md](../script.md); every animation is timed to 
 | `captions.srt` | Vietnamese subtitles, generated from the word timings |
 | `scripts/narrate.py` | Text-to-speech (Microsoft Edge neural voice `vi-VN-HoaiMyNeural`) for each `## Slide N` of the script |
 | `scripts/sync.mjs` | Retimes scenes, cues and captions to the voice files |
+| `scripts/finish.sh` | After the render: loudness to -16 LUFS and the subtitles as a switchable track (uses the ffmpeg-skill scripts) |
 
 ## Rebuild
 
@@ -23,6 +24,7 @@ python scripts/narrate.py            # all slides (or: python scripts/narrate.py
 node scripts/sync.mjs                # scene lengths, cue times, captions
 npx hyperframes check                # must print ok
 npx hyperframes render -q delivery -o renders/voice-only.mp4
+bash scripts/finish.sh renders/voice-only.mp4 "../out/AI trong Khoa học Tự nhiên & Kỹ thuật.mp4"   # -16 LUFS + Vietnamese subtitle track + .srt
 ```
 
 `narrate.py` needs `pip install edge-tts` and ffmpeg on PATH; the Microsoft service drops connections often, the script retries.
