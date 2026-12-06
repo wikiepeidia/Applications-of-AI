@@ -36,3 +36,5 @@ Thumbs.db
 
 # Derived audio (rebuilt from audios/ by video/README.md)
 *.clean.wav
+*.rnnn
+*.dn.wav

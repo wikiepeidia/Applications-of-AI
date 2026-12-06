@@ -22,7 +22,9 @@ The voice is Lê Hoàng Mai's recording ([../audios/](../audios/), take 2) of [.
 ## Rebuild
 
 ```bash
-python ~/.claude/skills/ffmpeg-skill/scripts/audio.py ../audios/*"2).m4a" --voice medium -o recordings/take2.clean.wav
+curl -sfLo assets/rnnoise/sh.rnnn --create-dirs https://raw.githubusercontent.com/richardpl/arnndn-models/master/sh.rnnn
+ffmpeg -i ../audios/*"2).m4a" -af "highpass=f=80,aresample=48000,arnndn=m=assets/rnnoise/sh.rnnn,aresample=44100" recordings/take2.dn.wav
+python ~/.claude/skills/ffmpeg-skill/scripts/audio.py recordings/take2.dn.wav --voice light -o recordings/take2.clean.wav
 python scripts/recording.py recordings/take2.clean.wav recordings/take2.asr.json   # assets/voice/slide-NN.*
 node scripts/sync.mjs                # scene lengths, cue times, captions
 npx hyperframes check                # must print ok
@@ -30,7 +32,7 @@ npx hyperframes render -q delivery -o renders/mai-take2.mp4
 bash scripts/finish.sh renders/mai-take2.mp4 "../out/AI trong Khoa học Tự nhiên & Kỹ thuật.mp4"   # -16 LUFS + Vietnamese subtitle track + .srt
 ```
 
-The take's file name is stored in decomposed Unicode, so a typed name may not match it: the glob above avoids that. The voice clean-up (`--voice medium`: high-pass, de-esser, denoise, gentle compression) keeps the timing, so the word timings stay valid.
+The take's file name is stored in decomposed Unicode, so a typed name may not match it: the glob above avoids that. Noise: RNNoise (ffmpeg `arnndn`, model `sh`) takes the room noise in the pauses from about -42 to -65 dBFS; ffmpeg-skill's `--voice light` then adds gentle compression. Neither changes the timing, so the word timings stay valid. The model file is downloaded, not committed.
 `recording.py` aligns the transcript to `script.md` and prints how many script words it found (take 2: 1096 of 1142; the rest are words the recogniser misheard, like "AlphaFold").
 It cuts nothing from the take. If `script.md` changes, the recording no longer matches it: record again, transcribe the new take, and re-run.
 
