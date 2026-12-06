@@ -1,7 +1,7 @@
 # Video: AI trong Khoa học Tự nhiên và Kỹ thuật
 
 A ~7-minute narrated video of the deck, made with [HyperFrames](https://hyperframes.heygen.com) (HTML + GSAP rendered to MP4).
-The narration text is [../script.md](../script.md); every animation is timed to the words the voice says.
+The voice is Lê Hoàng Mai's recording ([../audios/](../audios/), take 2) of [../script.md](../script.md); every animation is timed to the words she says.
 
 ## Layout
 
@@ -13,26 +13,28 @@ The narration text is [../script.md](../script.md); every animation is timed to 
 | `assets/voice/` | `slide-NN.mp3` narration and `slide-NN.words.json` word timings |
 | `cues.json` | Which spoken phrase triggers which on-screen element, per slide |
 | `captions.srt` | Vietnamese subtitles, generated from the word timings |
-| `scripts/narrate.py` | Text-to-speech (Microsoft Edge neural voice `vi-VN-HoaiMyNeural`) for each `## Slide N` of the script |
+| `scripts/recording.py` | Splits the full recording into the per-slide voice files, word-timed to the script |
+| `recordings/take2.asr.json` | Word timings of take 2 (faster-whisper large-v3, Vietnamese) |
+| `scripts/narrate.py` | Fallback only: text-to-speech (Microsoft Edge neural voice `vi-VN-HoaiMyNeural`) for each `## Slide N` of the script |
 | `scripts/sync.mjs` | Retimes scenes, cues and captions to the voice files |
 | `scripts/finish.sh` | After the render: loudness to -16 LUFS and the subtitles as a switchable track (uses the ffmpeg-skill scripts) |
 
 ## Rebuild
 
 ```bash
-python scripts/narrate.py            # all slides (or: python scripts/narrate.py 3 5  for slides 3 and 5)
+python ~/.claude/skills/ffmpeg-skill/scripts/audio.py "../audios/Lồng tiếng AI trong KHTN,KT-CN (bản 2).m4a" --voice medium -o recordings/take2.clean.wav
+python scripts/recording.py recordings/take2.clean.wav recordings/take2.asr.json   # assets/voice/slide-NN.*
 node scripts/sync.mjs                # scene lengths, cue times, captions
 npx hyperframes check                # must print ok
-npx hyperframes render -q delivery -o renders/voice-only.mp4
-bash scripts/finish.sh renders/voice-only.mp4 "../out/AI trong Khoa học Tự nhiên & Kỹ thuật.mp4"   # -16 LUFS + Vietnamese subtitle track + .srt
+npx hyperframes render -q delivery -o renders/mai-take2.mp4
+bash scripts/finish.sh renders/mai-take2.mp4 "../out/AI trong Khoa học Tự nhiên & Kỹ thuật.mp4"   # -16 LUFS + Vietnamese subtitle track + .srt
 ```
 
-`narrate.py` needs `pip install edge-tts` and ffmpeg on PATH; the Microsoft service drops connections often, the script retries.
-After editing `script.md`, re-run the slides you changed, then `sync.mjs`. If a cue phrase in `cues.json` no longer appears in the new text, `sync.mjs` stops and names it.
+The voice clean-up (`--voice medium`: high-pass, de-esser, denoise, gentle compression) keeps the timing, so the word timings stay valid.
+`recording.py` aligns the transcript to `script.md` and prints how many script words it found (take 2: 1096 of 1142; the rest are words the recogniser misheard, like "AlphaFold").
+It cuts nothing from the take. If `script.md` changes, the recording no longer matches it: record again, transcribe the new take, and re-run.
 
-## Using a real recording instead of the synthetic voice
+## Synthetic voice (fallback)
 
-`narrate.py` skips any slide that has `recordings/slide-NN.(mp3|wav|m4a)`.
-For such a slide, put the audio at `assets/voice/slide-NN.mp3` and its word timings at `assets/voice/slide-NN.words.json`
-(`[{"text": "...", "start": 0.12, "end": 0.40}, ...]`, one entry per word of that slide's text in `script.md`),
-for example from `npx hyperframes transcribe`, then run `sync.mjs`. This path has not been tried yet.
+`python scripts/narrate.py` overwrites `assets/voice/` with the Microsoft voice `vi-VN-HoaiMyNeural` (`pip install edge-tts`; the service drops connections often, the script retries).
+If a cue phrase in `cues.json` no longer appears in the text, `sync.mjs` stops and names it.

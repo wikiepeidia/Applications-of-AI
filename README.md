@@ -43,7 +43,7 @@ Bản PowerPoint, PDF và tệp MP4 không nằm trong repo; chúng được xu�
 ## Công cụ
 
 Slide làm trên Canva. Video dựng bằng [HyperFrames](https://hyperframes.heygen.com) và ffmpeg, với sự hỗ trợ của Claude Code.
-Giọng đọc trong video là giọng tổng hợp Microsoft `vi-VN-HoaiMyNeural`.
+Giọng đọc: Lê Hoàng Mai (bản thu thứ 2, trong [audios/](audios/)).
 
 ## Giấy phép
 

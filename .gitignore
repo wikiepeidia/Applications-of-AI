@@ -33,3 +33,6 @@ Thumbs.db
 .thumbnails/
 .waveform-cache/
 .media/
+
+# Derived audio (rebuilt from audios/ by video/README.md)
+*.clean.wav
