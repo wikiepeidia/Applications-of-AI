@@ -5,9 +5,9 @@ AI và công nghệ số đang được dùng thế nào, từ phòng thí nghi�
 
 ## Video
 
-[![Xem video trên YouTube](https://img.youtube.com/vi/IATPzhzkVwc/maxresdefault.jpg)](https://www.youtube.com/watch?v=IATPzhzkVwc)
+[![Xem video trên YouTube](https://img.youtube.com/vi/n7c5eIw6yq0/maxresdefault.jpg)](https://www.youtube.com/watch?v=n7c5eIw6yq0)
 
-▶ **[Xem trên YouTube](https://www.youtube.com/watch?v=IATPzhzkVwc)**: khoảng 7 phút, có phụ đề tiếng Việt.
+▶ **[Xem trên YouTube](https://www.youtube.com/watch?v=n7c5eIw6yq0)**: khoảng 7 phút, có phụ đề tiếng Việt.
 
 ## Nội dung
 
