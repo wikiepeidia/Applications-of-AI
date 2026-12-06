@@ -21,8 +21,12 @@ Use the matching skill instead of improvising when the task is slides or video.
 
 ## Git
 - Commit instructions, sources and outline only; never skills, secrets or large renders (`.gitignore` covers them).
-- Every commit message must end with a blank line followed by `Co-authored-by:` trailers (GitHub syntax), with `chuchoagaran` first and the AI co-author trailer(s) after:
+- Every commit message must end with a blank line followed by `Co-authored-by:` trailers (GitHub syntax): `chuchoagaran` first, then the other members of group 32, then the AI co-author trailer(s):
   ```text
   Co-authored-by: chuchoagaran <halinhp2008@gmail.com>
+  Co-authored-by: Lê Gia Long <26090224@vnu.edu.vn>
+  Co-authored-by: Trần Khánh Ly <26090225@vnu.edu.vn>
+  Co-authored-by: Lê Hoàng Mai <26090226@vnu.edu.vn>
+  Co-authored-by: Nguyễn Xuân Mai <26090227@vnu.edu.vn>
   ```
   Followed by the AI's `Co-authored-by: <Name> <email>` trailer.
